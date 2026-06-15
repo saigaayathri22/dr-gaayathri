@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. Gaayathri D | Dental Surgeon Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#1a2744;--navy-light:#243360;--gold:#c9a84c;--gold-light:#e8d08a;--cream:#faf8f3;--text:#2c2c2c;--muted:#777;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(26,39,68,0.97);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid rgba(201,168,76,0.3)}
+.nav-logo{font-family:'Playfair Display',serif;font-style:italic;color:var(--gold);font-size:20px;font-weight:600}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:rgba(255,255,255,0.75);text-decoration:none;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--gold)}
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:80px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 50%,rgba(201,168,76,0.08) 0%,transparent 60%),radial-gradient(ellipse at 20% 80%,rgba(201,168,76,0.05) 0%,transparent 50%)}
+.hero-inner{display:grid;grid-template-columns:1fr 340px;gap:80px;max-width:1100px;width:100%;padding:0 48px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;margin-bottom:24px;font-weight:500;animation:fadeUp 0.6s ease both}
+.hero-name{font-family:'Playfair Display',serif;font-style:italic;font-size:58px;line-height:1.1;color:var(--white);margin-bottom:8px;animation:fadeUp 0.6s 0.1s ease both}
+.hero-name span{color:var(--gold)}
+.hero-role{font-family:'Playfair Display',serif;font-style:italic;font-size:20px;color:rgba(255,255,255,0.6);margin-bottom:28px;letter-spacing:1px;animation:fadeUp 0.6s 0.2s ease both}
+.hero-desc{font-size:15px;color:rgba(255,255,255,0.65);line-height:1.8;max-width:480px;margin-bottom:40px;animation:fadeUp 0.6s 0.3s ease both}
+.hero-ctas{display:flex;gap:16px;animation:fadeUp 0.6s 0.4s ease both}
+.btn-primary{background:var(--gold);color:var(--navy);font-weight:600;padding:14px 32px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:all 0.2s;display:inline-block}
+.btn-primary:hover{background:var(--gold-light)}
+.btn-outline{border:1px solid rgba(255,255,255,0.3);color:var(--white);padding:14px 32px;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all 0.2s;background:transparent;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-photo-wrap{display:flex;justify-content:center;animation:fadeUp 0.6s 0.2s ease both}
+.gold-bar{height:4px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold))}
+section{padding:90px 48px}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-header{margin-bottom:56px}
+.section-eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.section-title{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--navy);line-height:1.2}
+.section-title.light{color:var(--white)}
+.section-line{width:60px;height:3px;background:var(--gold);margin-top:16px}
+.about{background:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-text p{font-size:15px;line-height:1.9;color:#555;margin-bottom:16px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:32px}
+.stat-card{border-left:3px solid var(--gold);padding:16px 20px;background:var(--cream)}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;color:var(--navy);font-weight:700}
+.stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+.skills-title{font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:20px}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.skill-pill{font-size:12.5px;color:var(--navy);border:1px solid #ddd;padding:9px 14px;background:var(--cream);font-weight:500;transition:all 0.2s}
+.skill-pill:hover{border-color:var(--gold);background:#fff}
+.cases{background:var(--navy)}
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.case-card{background:var(--navy-light);border:1px solid rgba(201,168,76,0.15);overflow:hidden;transition:transform 0.3s,border-color 0.3s}
+.case-card:hover{transform:translateY(-5px);border-color:rgba(201,168,76,0.5)}
+.case-body{padding:22px}
+.case-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:8px}
+.case-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--white);margin-bottom:8px}
+.case-desc{font-size:12.5px;color:rgba(255,255,255,0.5);line-height:1.7}
+.case-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  height: 220px;
+  background: #000;
+  position: relative;
+}
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  height: 100%;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.gallery-item:hover img {
+  transform: scale(1.05);
+}
+.gallery-label {
+  position: absolute;
+  top: 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 4px 10px;
+  z-index: 5;
+}
+.label-before {
+  left: 10px;
+  background: rgba(0, 0, 0, 0.65);
+  color: rgba(255, 255, 255, 0.85);
+}
+.label-after {
+  right: 10px;
+  background: rgba(201, 168, 76, 0.9);
+  color: var(--navy);
+}
+.edu{background:var(--white)}
+.timeline{position:relative;padding-left:32px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),rgba(201,168,76,0.2))}
+.timeline-item{position:relative;margin-bottom:40px}
+.timeline-dot{position:absolute;left:-38px;top:6px;width:12px;height:12px;background:var(--gold);border:3px solid var(--white);border-radius:50%}
+.timeline-date{font-size:11px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;font-weight:600;margin-bottom:6px}
+.timeline-title{font-family:'Playfair Display',serif;font-size:20px;color:var(--navy);font-weight:700;margin-bottom:4px}
+.timeline-org{font-size:13px;color:var(--muted);font-style:italic;margin-bottom:12px}
+.timeline-list{list-style:none;padding:0}
+.timeline-list li{font-size:13.5px;color:#555;padding:4px 0 4px 18px;position:relative;line-height:1.6}
+.timeline-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:12px}
+.workshops{background:var(--cream)}
+.workshop-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.bls-card,.mangalore-card{background:var(--white);border:1px solid #e8e8e8;overflow:hidden}
+.card-header{background:var(--navy);padding:20px 24px}
+.card-header .w-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:4px}
+.card-header .w-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--white)}
+.video-wrap{height:200px;background:#000;overflow:hidden}
+.video-wrap video{width:100%;height:100%;object-fit:cover}
+.card-desc{padding:20px 24px;font-size:13px;color:var(--muted);line-height:1.7}
+.photo-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;height:160px}
+.gallery-slot{overflow:hidden;cursor:pointer;position:relative}
+.gallery-slot img{width:100%;height:100%;object-fit:cover;transition:transform 0.3s}
+.gallery-slot:hover img{transform:scale(1.05)}
+/* Lightbox Styles */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+.lightbox.open {
+  display: flex;
+}
+.lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.lightbox-img {
+  max-width: 90vw;
+  max-height: 75vh;
+  object-fit: contain;
+  border: 2px solid rgba(201, 168, 76, 0.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: 4px;
+}
+.lightbox-caption {
+  color: var(--gold-light);
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  margin-top: 15px;
+  text-align: center;
+  letter-spacing: 1px;
+}
+.lightbox-close {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  color: var(--gold);
+  font-size: 44px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+  z-index: 1010;
+}
+.lightbox-close:hover {
+  color: var(--gold-light);
+}
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(26, 39, 68, 0.4);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: var(--gold);
+  font-size: 32px;
+  padding: 16px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 1005;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox-nav:hover {
+  background: var(--navy);
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+.lightbox-prev {
+  left: 24px;
+}
+.lightbox-next {
+  right: 24px;
+}
+
+@media(max-width: 768px) {
+  .lightbox-nav {
+    padding: 10px 14px;
+    font-size: 24px;
+  }
+  .lightbox-prev { left: 10px; }
+  .lightbox-next { right: 10px; }
+}
+.contact-sec{background:var(--navy);text-align:center;padding:90px 48px}
+.contact-inner{max-width:600px;margin:0 auto}
+.contact-desc{font-size:16px;color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:40px}
+.contact-details{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:40px}
+.contact-label-c{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.contact-val-c{font-size:14px;color:var(--white)}
+footer{background:#0f1a35;padding:24px 48px;text-align:center}
+footer p{font-size:12px;color:rgba(255,255,255,0.3)}
+footer span{color:var(--gold)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Dr. Gaayathri D</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#cases">Cases</a>
+    <a href="#experience">Experience</a>
+    <a href="#workshops">Workshops</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">BDS Graduate · Dental Surgeon</div>
+      <h1 class="hero-name">Dr. <span>Gaayathri</span> D</h1>
+      <div class="hero-role">Passionate about smiles, precision & care</div>
+      <p class="hero-desc">A motivated dental surgeon with hands-on clinical experience across extractions, restorations, prosthodontics, and patient education. Committed to delivering high-quality, compassionate dental care.</p>
+      <div class="hero-ctas">
+        <a href="#cases" class="btn-primary">View Case Studies</a>
+        <a href="#contact" class="btn-outline">Get in Touch</a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <!-- ============================================================
+           PROFILE PHOTO
+           Replace the img src below with: images/profile-photo.jpg
+           ============================================================ -->
+      <img src="images/profile-photo.jpg"
+           alt="Dr. Gaayathri D"
+           style="width:300px;height:380px;object-fit:cover;object-position:top;border:3px solid rgba(201,168,76,0.4)"/>
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Who I Am</div>
+      <h2 class="section-title">About Me</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>I'm a BDS graduate from Sree Balaji Dental College and Hospital, Chennai, with a strong foundation in clinical dentistry built through an intensive internship. I bring hands-on experience across multiple specialties — from routine checkups to complex prosthodontic work.</p>
+          <p>I believe dentistry is as much about communication and empathy as it is about clinical skill. I take pride in making patients feel comfortable, informed, and confident in their treatment plans.</p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><div class="stat-num">1+</div><div class="stat-label">Year Clinical Internship</div></div>
+          <div class="stat-card"><div class="stat-num">12+</div><div class="stat-label">Clinical Skills</div></div>
+          <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Languages Spoken</div></div>
+          <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Workshops & Conferences</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="skills-title">Clinical Expertise</div>
+        <div class="skills-grid">
+          <div class="skill-pill">Diagnosis & Assessment</div>
+          <div class="skill-pill">Extractions</div>
+          <div class="skill-pill">Scaling & Root Planing</div>
+          <div class="skill-pill">RCT Access</div>
+          <div class="skill-pill">Restorations</div>
+          <div class="skill-pill">Sealant Applications</div>
+          <div class="skill-pill">Oral Prophylaxis</div>
+          <div class="skill-pill">Impressions & Bite Reg.</div>
+          <div class="skill-pill">Making CD & RPD</div>
+          <div class="skill-pill">Radiographic Interpretation</div>
+          <div class="skill-pill">Infection Control</div>
+          <div class="skill-pill">Patient Counselling</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- CASES -->
+<section class="cases" id="cases">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Clinical Work</div>
+      <h2 class="section-title light">Case Studies</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="cases-grid">
+
+      <!-- CASE 1: SCALING -->
+      <div class="case-card">
+        <div class="case-gallery">
+          <div class="gallery-item" onclick="openLightbox('images/scaling-before.jpg')">
+            <span class="gallery-label label-before">Before</span>
+            <img src="images/scaling-before.jpg" alt="Scaling Before"/>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/scaling-after.jpg')">
+            <span class="gallery-label label-after">After</span>
+            <img src="images/scaling-after.jpg" alt="Scaling After"/>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Periodontics</div>
+          <div class="case-title">Scaling & Root Planing</div>
+          <div class="case-desc">Full-mouth scaling and root planing in a patient with moderate periodontitis. Significant improvement in gingival health and reduced pocket depth post-treatment.</div>
+        </div>
+      </div>
+
+      <!-- CASE 2: RESTORATION -->
+      <div class="case-card">
+        <div class="case-gallery">
+          <div class="gallery-item" onclick="openLightbox('images/restoration-before.jpg')">
+            <span class="gallery-label label-before">Before</span>
+            <img src="images/restoration-before.jpg" alt="Restoration Before"/>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/restoration-after.jpg')">
+            <span class="gallery-label label-after">After</span>
+            <img src="images/restoration-after.jpg" alt="Restoration After"/>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Restorative</div>
+          <div class="case-title">Composite Restoration</div>
+          <div class="case-desc">Class II composite restoration on a molar. Shade matching, cavity preparation, and finishing done with attention to occlusion and aesthetics.</div>
+        </div>
+      </div>
+
+      <!-- CASE 3: RCT -->
+      <div class="case-card">
+        <div class="case-gallery">
+          <div class="gallery-item" onclick="openLightbox('images/rct-before.jpg')">
+            <span class="gallery-label label-before">Before</span>
+            <img src="images/rct-before.jpg" alt="RCT Before"/>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('images/rct-after.jpg')">
+            <span class="gallery-label label-after">After</span>
+            <img src="images/rct-after.jpg" alt="RCT After"/>
+          </div>
+        </div>
+        <div class="case-body">
+          <div class="case-tag">Endodontics</div>
+          <div class="case-title">RCT Access Opening</div>
+          <div class="case-desc">RCT access opening on a mandibular molar with irreversible pulpitis. Radiographic interpretation and working length estimation performed.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- EXPERIENCE -->
+<section class="edu" id="experience">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Background</div>
+      <h2 class="section-title">Education & Experience</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025 – 2026</div>
+        <div class="timeline-title">Intern Dentist</div>
+        <div class="timeline-org">Sree Balaji Dental College and Hospital, Chennai</div>
+        <ul class="timeline-list">
+          <li>Performed extractions, restorations, and oral prophylaxis under supervision</li>
+          <li>Assisted in RCT access opening, prosthodontic work, and radiographic interpretation</li>
+          <li>Managed OPD patient flow and provided effective chairside assistance</li>
+          <li>Educated patients on oral hygiene practices and personalized treatment plans</li>
+          <li>Maintained sterilization and infection-control protocols across all procedures</li>
+          <li>Performed impressions, bite registrations, and assisted in CD & RPD fabrication</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2021 – 2025</div>
+        <div class="timeline-title">Bachelor of Dental Surgery (BDS)</div>
+        <div class="timeline-org">Sree Balaji Dental College and Hospital, Chennai</div>
+        <ul class="timeline-list">
+          <li>Comprehensive training across all major dental specialties</li>
+          <li>Strong grounding in diagnosis, treatment planning, and clinical procedures</li>
+          <li>Active participant in workshops, conferences, and extracurricular programs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- WORKSHOPS -->
+<section class="workshops" id="workshops">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Learning & Development</div>
+      <h2 class="section-title">Workshops & Conferences</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="workshop-grid">
+
+      <!-- BLS VIDEO -->
+      <div class="bls-card">
+        <div class="card-header">
+          <div class="w-label">Certification</div>
+          <div class="w-title">🫀 BLS Workshop</div>
+        </div>
+        <!-- ============================================================
+             BLS VIDEO
+             Replace src below with: videos/bls-workshop.mp4
+             ============================================================ -->
+        <div class="video-wrap">
+          <video controls playsinline>
+            <source src="videos/bls-workshop.mp4" type="video/mp4"/>
+          </video>
+        </div>
+        <div class="card-desc">Basic Life Support certification — trained in CPR, airway management, and emergency response protocols essential in clinical dental settings.</div>
+      </div>
+
+      <!-- MANGALORE GALLERY -->
+      <div class="mangalore-card">
+        <div class="card-header">
+          <div class="w-label">Conference</div>
+          <div class="w-title">🦷 Mangalore IDA Conference</div>
+        </div>
+        <!-- ============================================================
+             MANGALORE PHOTOS
+             photo 1 = images/mangalore-1.jpg
+             photo 2 = images/mangalore-2.jpg
+             photo 3 = images/mangalore-3.jpg
+             Click any photo to open it fullscreen
+             ============================================================ -->
+        <div class="photo-gallery">
+          <div class="gallery-slot" onclick="openLightbox('images/mangalore-1.jpg')">
+            <img src="images/mangalore-1.jpg" alt="Mangalore Conference 1"/>
+          </div>
+          <div class="gallery-slot" onclick="openLightbox('images/mangalore-2.jpg')">
+            <img src="images/mangalore-2.jpg" alt="Mangalore Conference 2"/>
+          </div>
+        </div>
+        <div class="card-desc">Indian Dental Association conference — exposure to the latest advancements in dentistry, networking with professionals, and clinical insights from specialists.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<div class="gold-bar"></div>
+
+<!-- CONTACT -->
+<section class="contact-sec" id="contact">
+  <div class="section-inner contact-inner">
+    <div class="section-eyebrow">Let's Connect</div>
+    <h2 class="section-title light" style="margin-bottom:20px">Open to Opportunities</h2>
+    <p class="contact-desc">Actively looking for Dental Surgeon / Assistant Dentist roles in Chennai and surrounding areas. Feel free to reach out — I'd love to discuss how I can contribute to your clinic or practice.</p>
+    <div class="contact-details">
+      <div><div class="contact-label-c">Phone</div><div class="contact-val-c">7200374375</div></div>
+      <div><div class="contact-label-c">Email</div><div class="contact-val-c">saigaayathri2222@gmail.com</div></div>
+      <div><div class="contact-label-c">Location</div><div class="contact-val-c">Chennai, Tamil Nadu</div></div>
+    </div>
+    <a href="mailto:saigaayathri2222@gmail.com" class="btn-primary">Send an Email</a>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">&times;</div>
+  <button class="lightbox-nav lightbox-prev" onclick="navigateLightbox(-1, event)">&#10094;</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img class="lightbox-img" id="lightbox-img" src="" alt=""/>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+  <button class="lightbox-nav lightbox-next" onclick="navigateLightbox(1, event)">&#10095;</button>
+</div>
+
+<footer>
+  <p>© 2026 <span>Dr. Gaayathri D</span> · Dental Surgeon · Chennai</p>
+</footer>
+
+<script>
+// GALLERY DATA FOR LIGHTBOX
+const galleryItems = [
+  { src: 'images/scaling-before.jpg', caption: 'Scaling & Root Planing - Before' },
+  { src: 'images/scaling-after.jpg', caption: 'Scaling & Root Planing - After' },
+  { src: 'images/restoration-before.jpg', caption: 'Composite Restoration - Before' },
+  { src: 'images/restoration-after.jpg', caption: 'Composite Restoration - After' },
+  { src: 'images/rct-before.jpg', caption: 'RCT Access Opening - Before' },
+  { src: 'images/rct-after.jpg', caption: 'RCT Access Opening - After' },
+  { src: 'images/mangalore-1.jpg', caption: 'Mangalore IDA Conference' },
+  { src: 'images/mangalore-2.jpg', caption: 'Mangalore IDA Conference' }
+];
+
+let currentGalleryIndex = 0;
+
+function openLightbox(src) {
+  const index = galleryItems.findIndex(item => item.src === src);
+  if (index !== -1) {
+    currentGalleryIndex = index;
+  }
+  updateLightboxContent();
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function updateLightboxContent() {
+  const item = galleryItems[currentGalleryIndex];
+  document.getElementById('lightbox-img').src = item.src;
+  document.getElementById('lightbox-caption').textContent = item.caption;
+}
+
+function navigateLightbox(direction, event) {
+  if (event) event.stopPropagation();
+  currentGalleryIndex += direction;
+  if (currentGalleryIndex >= galleryItems.length) {
+    currentGalleryIndex = 0;
+  } else if (currentGalleryIndex < 0) {
+    currentGalleryIndex = galleryItems.length - 1;
+  }
+  updateLightboxContent();
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.getElementById('lightbox-img').src = '';
+  document.getElementById('lightbox-caption').textContent = '';
+}
+
+// Keyboard navigation
+window.addEventListener('keydown', e => {
+  const lightbox = document.getElementById('lightbox');
+  if (lightbox.classList.contains('open')) {
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      navigateLightbox(1);
+    } else if (e.key === 'ArrowLeft') {
+      navigateLightbox(-1);
+    } else if (e.key === 'Escape') {
+      closeLightbox();
+    }
+  }
+});
+</script>
+</body>
+</html>
